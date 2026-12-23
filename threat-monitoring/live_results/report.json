@@ -1,0 +1,48 @@
+{
+  "mode": "live",
+  "data_notice": "Результаты live API и журнала; неполные оценки являются нижней границей.",
+  "total_ips": 2,
+  "threats": 0,
+  "risk_model": "40*min(DNS/threshold,1)+25*min(alerts/alert_limit,1)+35*min(VT/reputation_limit,1)",
+  "thresholds": {
+    "dns_threshold": 10,
+    "alert_limit": 5,
+    "reputation_limit": 10
+  },
+  "results": [
+    {
+      "ip": "1.1.1.1",
+      "event_count": 1,
+      "dns_requests": 1,
+      "alerts": 0,
+      "max_dns_per_minute": 1,
+      "vt_malicious": 0,
+      "vt_suspicious": 0,
+      "source_suricata": "Suricata EVE JSONL",
+      "source_vt": "VirusTotal live",
+      "risk_score": 4.0,
+      "risk_level": "Низкий",
+      "risk_complete": true,
+      "is_threat": false,
+      "response": "no_action",
+      "notification_status": "not_required"
+    },
+    {
+      "ip": "8.8.8.8",
+      "event_count": 1,
+      "dns_requests": 1,
+      "alerts": 0,
+      "max_dns_per_minute": 1,
+      "vt_malicious": 0,
+      "vt_suspicious": 0,
+      "source_suricata": "Suricata EVE JSONL",
+      "source_vt": "VirusTotal live",
+      "risk_score": 4.0,
+      "risk_level": "Низкий",
+      "risk_complete": true,
+      "is_threat": false,
+      "response": "no_action",
+      "notification_status": "not_required"
+    }
+  ]
+}
