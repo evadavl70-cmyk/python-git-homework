@@ -1,0 +1,49 @@
+{"timestamp":"2026-12-23T12:00:00.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:01.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:02.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:03.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:04.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:05.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:06.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:07.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:08.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:09.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:10.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:11.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:12.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:13.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:14.000000+0000","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:30.000000+0000","event_type":"alert","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"TCP","alert":{"signature":"TRAINING: suspicious traffic","severity":2,"action":"allowed"}}
+{"timestamp":"2026-12-23T12:00:31.000000+0000","event_type":"alert","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"TCP","alert":{"signature":"TRAINING: suspicious traffic","severity":2,"action":"allowed"}}
+{"timestamp":"2026-12-23T12:00:32.000000+0000","event_type":"alert","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"TCP","alert":{"signature":"TRAINING: suspicious traffic","severity":2,"action":"allowed"}}
+{"timestamp":"2026-12-23T12:00:33.000000+0000","event_type":"alert","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"TCP","alert":{"signature":"TRAINING: suspicious traffic","severity":2,"action":"allowed"}}
+{"timestamp":"2026-12-23T12:00:34.000000+0000","event_type":"alert","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","proto":"TCP","alert":{"signature":"TRAINING: suspicious traffic","severity":2,"action":"allowed"}}
+{"timestamp":"2026-12-23T12:00:00.000000+0000","event_type":"dns","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:01.000000+0000","event_type":"dns","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:02.000000+0000","event_type":"dns","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:03.000000+0000","event_type":"dns","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:04.000000+0000","event_type":"dns","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:05.000000+0000","event_type":"dns","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:06.000000+0000","event_type":"dns","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:07.000000+0000","event_type":"dns","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:08.000000+0000","event_type":"dns","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:09.000000+0000","event_type":"dns","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:10.000000+0000","event_type":"dns","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:11.000000+0000","event_type":"dns","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:30.000000+0000","event_type":"alert","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"TCP","alert":{"signature":"TRAINING: suspicious traffic","severity":2,"action":"allowed"}}
+{"timestamp":"2026-12-23T12:00:31.000000+0000","event_type":"alert","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"TCP","alert":{"signature":"TRAINING: suspicious traffic","severity":2,"action":"allowed"}}
+{"timestamp":"2026-12-23T12:00:32.000000+0000","event_type":"alert","src_ip":"198.51.100.20","dest_ip":"192.0.2.53","proto":"TCP","alert":{"signature":"TRAINING: suspicious traffic","severity":2,"action":"allowed"}}
+{"timestamp":"2026-12-23T12:00:00.000000+0000","event_type":"dns","src_ip":"203.0.113.30","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:01.000000+0000","event_type":"dns","src_ip":"203.0.113.30","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:02.000000+0000","event_type":"dns","src_ip":"203.0.113.30","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:03.000000+0000","event_type":"dns","src_ip":"203.0.113.30","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:04.000000+0000","event_type":"dns","src_ip":"203.0.113.30","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:05.000000+0000","event_type":"dns","src_ip":"203.0.113.30","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:06.000000+0000","event_type":"dns","src_ip":"203.0.113.30","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:07.000000+0000","event_type":"dns","src_ip":"203.0.113.30","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:08.000000+0000","event_type":"dns","src_ip":"203.0.113.30","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:09.000000+0000","event_type":"dns","src_ip":"203.0.113.30","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:00.000000+0000","event_type":"dns","src_ip":"192.0.2.40","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:30.000000+0000","event_type":"alert","src_ip":"192.0.2.40","dest_ip":"192.0.2.53","proto":"TCP","alert":{"signature":"TRAINING: suspicious traffic","severity":2,"action":"allowed"}}
+{"timestamp":"2026-12-23T12:00:00.000000+0000","event_type":"dns","src_ip":"198.51.100.50","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
+{"timestamp":"2026-12-23T12:00:01.000000+0000","event_type":"dns","src_ip":"198.51.100.50","dest_ip":"192.0.2.53","proto":"UDP","dns":{"type":"query","rrname":"training.example","rrtype":"A"}}
