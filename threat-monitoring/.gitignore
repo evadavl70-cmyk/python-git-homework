@@ -1,0 +1,7 @@
+config.json
+.env
+monitor.log
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
