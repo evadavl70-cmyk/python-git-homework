@@ -1,0 +1,75 @@
+name: Threat monitoring CI
+
+on:
+  push:
+    paths:
+      - 'threat-monitoring/**'
+      - '.github/workflows/threat-monitoring.yml'
+  pull_request:
+    paths:
+      - 'threat-monitoring/**'
+      - '.github/workflows/threat-monitoring.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    defaults:
+      run:
+        working-directory: threat-monitoring
+    env:
+      PYTHONUTF8: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m unittest -v
+      - name: Demo and missing-log checks
+        run: |
+          python monitor.py --mode demo --logs eve.jsonl --output-dir ci_results
+          python monitor.py --mode demo --logs not_found.jsonl --output-dir ci_empty
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+
+          for folder, expected_ips, expected_threats in [('ci_results', 5, 4), ('ci_empty', 0, 0)]:
+              root = Path(folder)
+              report = json.loads((root / 'report.json').read_text(encoding='utf-8'))
+              assert report['mode'] == 'demo'
+              assert report['total_ips'] == expected_ips
+              assert report['threats'] == expected_threats
+              assert len(report['results']) == expected_ips
+              assert all(0 <= row['risk_score'] <= 100 and row['risk_complete'] for row in report['results'])
+              for name in ('top_ips.png', 'risk_levels.png'):
+                  with Image.open(root / name) as image:
+                      assert image.format == 'PNG'
+                      image.verify()
+              assert (root / 'monitor.log').is_file()
+          print('CLI and output checks passed.')
+          PY
+      - name: Save reports and charts
+        uses: actions/upload-artifact@v7
+        with:
+          name: monitoring-${{ matrix.python-version }}
+          path: |
+            threat-monitoring/ci_results/report.json
+            threat-monitoring/ci_results/*.png
+            threat-monitoring/ci_empty/report.json
+            threat-monitoring/ci_empty/*.png
+          if-no-files-found: error
+          retention-days: 7
