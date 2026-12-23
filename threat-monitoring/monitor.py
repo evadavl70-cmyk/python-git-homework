@@ -4,6 +4,7 @@ import argparse
 import ipaddress
 import json
 import logging
+import math
 import os
 import threading
 import time
@@ -63,6 +64,12 @@ def load_suricata(path):
                     item = json.loads(line)
                     if not isinstance(item, dict):
                         raise ValueError("строка не является объектом")
+                    # EVE хранит IP и отметку времени как скалярные строки.
+                    # Массив или объект нельзя принять даже при корректном содержимом.
+                    if not isinstance(item["src_ip"], str):
+                        raise ValueError("src_ip должен быть строкой")
+                    if not isinstance(item["timestamp"], str):
+                        raise ValueError("timestamp должен быть строкой")
                     ip = str(ipaddress.ip_address(item["src_ip"]))
                     timestamp = pd.to_datetime(item["timestamp"], utc=True, errors="raise")
                     if pd.isna(timestamp):
@@ -151,9 +158,9 @@ def query_virustotal(ip, base_url, timeout, api_key=""):
             return None
         response.raise_for_status()
         stats = response.json()["data"]["attributes"]["last_analysis_stats"]
-        malicious, suspicious = int(stats["malicious"]), int(stats["suspicious"])
-        if malicious < 0 or suspicious < 0:
-            raise ValueError("отрицательный счетчик")
+        malicious, suspicious = stats["malicious"], stats["suspicious"]
+        if any(type(value) is not int or value < 0 for value in (malicious, suspicious)):
+            raise ValueError("счетчики должны быть неотрицательными целыми числами")
         return {"malicious": malicious, "suspicious": suspicious}
     except requests.Timeout:
         LOGGER.warning("API: превышение времени ожидания, IP %s", ip)
@@ -204,7 +211,8 @@ def notify_telegram(message, settings):
             json={"chat_id": chat_id, "text": message}, timeout=settings["api_timeout"],
         )
         response.raise_for_status()
-        if not response.json().get("ok"):
+        payload = response.json()
+        if not isinstance(payload, dict) or payload.get("ok") is not True:
             raise ValueError("отправка отклонена")
         return "sent"
     except (requests.RequestException, ValueError, TypeError):
@@ -326,12 +334,19 @@ def main(argv=None):
             settings[key] = getattr(args, key)
     settings["send_telegram"] = args.send_telegram
     for key in ("dns_threshold", "alert_limit", "reputation_limit", "api_timeout", "max_api_ips"):
-        if not isinstance(settings[key], (int, float)) or settings[key] <= 0:
+        value = settings[key]
+        if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
             raise SystemExit(f"Настройка {key} должна быть положительным числом")
-    if not isinstance(settings["api_delay"], (int, float)) or settings["api_delay"] < 0:
+    if type(settings["max_api_ips"]) is not int:
+        raise SystemExit("Настройка max_api_ips должна быть целым числом")
+    delay = settings["api_delay"]
+    if type(delay) not in (int, float) or not math.isfinite(delay) or delay < 0:
         raise SystemExit("Настройка api_delay должна быть неотрицательным числом")
     if settings["mode"] not in ("demo", "live") or settings["report_format"] not in ("json", "csv"):
         raise SystemExit("Неверный режим или формат отчета")
+    for key in ("logs", "demo_data", "output_dir"):
+        if not isinstance(settings[key], (str, Path)) or not str(settings[key]).strip():
+            raise SystemExit(f"Настройка {key} должна содержать непустой путь")
     output_dir = Path(args.output_dir) if args.output_dir else ROOT / settings["output_dir"]
     output_dir.mkdir(parents=True, exist_ok=True)
     logging.basicConfig(
